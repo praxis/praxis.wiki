@@ -30,4 +30,6 @@ Since the docs are a singe page app, you will need to add the [Angulartics](http
 angular.module('DocBrowser', ['PraxisDocBrowser', 'angulartics', 'angulartics.google.analytics']);
 ```
 
+Then you will need to create a file named `docs/views/layout.html` with content of [this file](https://github.com/rightscale/praxis/blob/master/lib/api_browser/app/views/layout.html). Add the GA snippet at the bottom of this file.
+
 Check the [Angulartics readme](http://luisfarzati.github.io/angulartics/) for more information.
