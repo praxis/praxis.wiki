@@ -33,3 +33,21 @@ angular.module('DocBrowser', ['PraxisDocBrowser', 'angulartics', 'angulartics.go
 Then you will need to create a file named `docs/views/layout.html` with content of [this file](https://github.com/rightscale/praxis/blob/master/lib/api_browser/app/views/layout.html). Add the GA snippet at the bottom of this file.
 
 Check the [Angulartics readme](http://luisfarzati.github.io/angulartics/) for more information.
+
+## How do I add new pages?
+
+Make your `app.js` look like this:
+
+```javascript
+
+angular.module('DocBrowser', ['PraxisDocBrowser'])
+.config(function($stateProvider) {
+  $stateProvider
+    .state('root.mypage', {
+      url: '/my-page',
+      templateUrl: 'views/my_page.html'
+    })
+});
+```
+
+This will render the template you put into `views/my_page.html` at `/#/my-page` inside the layout. If you wish not to use the layout, simply omit the `root.` part in the `state` declaration. See [ui-router](http://angular-ui.github.io/ui-router/site/) for more information.
