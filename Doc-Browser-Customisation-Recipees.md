@@ -51,3 +51,42 @@ angular.module('DocBrowser', ['PraxisDocBrowser'])
 ```
 
 This will render the template you put into `views/my_page.html` at `/#/my-page` inside the layout. If you wish not to use the layout, simply omit the `root.` part in the `state` declaration. See [ui-router](http://angular-ui.github.io/ui-router/site/) for more information.
+
+## How do I customise documentation for (custom) types?
+
+Most of the actual documentation content is documentation of various types - the request params type, the request body type, the response headers type, etc.
+
+Each type goes through a template resolver function that decides which view will end up rendering the type. You can add your own resolver function that can return an appropriate template for your type.
+
+For this example, assume that we have defined a custom Set type. In `docs/app.js` we do:
+
+```javascript
+angular.module('DocBrowser', ['PraxisDocBrowser'])
+.config(function($templateForProvider) {
+  // this is a dependency injected function
+  $templateForProvider.register(function($type, $requestedTemplate) { 
+    if ($type === 'Set') {
+      if ($requestedTemplate === 'standalone') {
+        return 'views/types/standalone/set.html';
+      }
+  });
+});
+```
+
+Here we register a new resolver function that is dependency injected. There are several special variables you can inject: `$type` is the name of the type, `$family` is the name of type family this type belongs to (type families provide a generic way to render similar types), `$typeDefinition` is an object containing everything we know about the type and finally `$requestedTemplate` is one of `standalone`, `embedded` or `label`. 
+
+![template illustration](http://cl.ly/image/0S3V2Z0O402l/Image%202015-05-29%20at%2011.36.50%20am.png)
+
+Standalone templates exist at a standalone context and take the full width of the page. Embedded templates are for types that exist as a value of a key in a parent type and are rendered in a three column table - they should be one or more `<tr>`s. Label templates display the name of a type - which can be a link or conceivably you may add a popover explaining something about your type.
+
+The resolver function must return one of these possible values:
+
+- a string or a promise of a string: this will be considered a url of a template which will be either requested over http or loaded from the local template cache. 
+- a link function or a promise of a link function: this will be linked at the appropriate place. Use this if you have a very small template or you want to make some dynamic adjustments to the template. You can get a link function like this:
+ 
+     ~~~javascript
+     $templateForProvider.register(function($compile) {
+       return $compile('<div>My template</div>');
+     });
+     ~~~
+- undefined: means that this resolver doesn't know how to handle the type/template combination. This will then invoke the next resolver in the queue. The built-in resolvers are equipped to handle any type (albeit not so well), so they will eventually pick this up. 
