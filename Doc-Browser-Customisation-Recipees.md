@@ -62,9 +62,9 @@ For this example, assume that we have defined a custom Set type. In `docs/app.js
 
 ```javascript
 angular.module('DocBrowser', ['PraxisDocBrowser'])
-.config(function($templateForProvider) {
+.config(function(templateForProvider) {
   // this is a dependency injected function
-  $templateForProvider.register(function($type, $requestedTemplate) { 
+  templateForProvider.register(function($type, $requestedTemplate) { 
     if ($type === 'Set') {
       if ($requestedTemplate === 'standalone') {
         return 'views/types/standalone/set.html';
