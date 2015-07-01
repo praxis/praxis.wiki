@@ -22,6 +22,8 @@ Create a file named `docs/views/navbar.html` with content of [this file](https:/
 
 Create a file named `docs/views/home.html` with content of [this file](https://github.com/rightscale/praxis/blob/master/lib/api_browser/app/views/home.html). You can now modify this file to suit your needs.
 
+In general you can override any template that ships with the doc browser by using a file with the same path in your `docs/views` directory. You can browse the available templates here: https://github.com/rightscale/praxis/blob/master/lib/api_browser/app/views/. Remember that this may break when updating you major version (but not patch release).
+
 ## How do I add Google Analytics tracking to my app?
 
 Since the docs are a singe page app, you will need to add the [Angulartics](http://luisfarzati.github.io/angulartics/) module. Download a distribution of that library and put a built file into your `docs` folder. Than in `docs/app.js` you will need to make it read:
