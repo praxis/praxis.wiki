@@ -14,6 +14,26 @@ $navbar-height: 45px;
 @import "praxis.scss";
 ~~~
 
+## How do I change the label in the version selector?
+
+Make your `app.js` look like this:
+
+```javascript
+
+angular.module('DocBrowser', ['PraxisDocBrowser'])
+.config(function(ConfigurationProvider) {
+  ConfigurationProvider.versionLabel = 'Rad Version';
+});
+```
+
+The `ConfigurationProvider` enables you to set the following options:
+
+Name            | Default     | Notes
+----------------|-------------|--------------------------------
+`title`         | API Browser | This changes what is displayed in the `<title>` element, as well as in the navbar.
+`versionLabel`  | API Version | Displayed in the version selector button.
+`expandChildren`| `true`      | If `true`, the child resources will be hidden in the sidebar unless they or their parent or siblings are selected.
+
 ## How do I customise the top navigation?
 
 Create a file named `docs/views/navbar.html` with content of [this file](https://github.com/rightscale/praxis/blob/master/lib/api_browser/app/views/navbar.html). You can now modify this file to suit your needs.
