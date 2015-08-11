@@ -112,3 +112,7 @@ The resolver function must return one of these possible values:
      });
      ~~~
 - undefined: means that this resolver doesn't know how to handle the type/template combination. This will then invoke the next resolver in the queue. The built-in resolvers are equipped to handle any type (albeit not so well), so they will eventually pick this up. 
+
+## How do I upgrade Praxis while keeping my customisations?
+
+Remember that until Praxis reaches 1.0, the templates are subject to change between each minor version. If you experience broken layout, check your customised templates to the ones in [the repository](https://github.com/rightscale/praxis/tree/master/lib/api_browser/app/views) and make sure that your modifications are 'compatible' to the original templates.
