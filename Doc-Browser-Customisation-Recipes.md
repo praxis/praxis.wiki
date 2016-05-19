@@ -56,6 +56,25 @@ Then you will need to create a file named `docs/views/layout.html` with content 
 
 Check the [Angulartics readme](http://luisfarzati.github.io/angulartics/) for more information.
 
+## How do I change the displayed name of a resource?
+
+Praxis - by default - use the resource class name as the resource displayed name in the generated documentation.
+You can give a different value for the displayed name using the `display_name`:
+
+```ruby
+# design/v1/resources/a_resource.rb
+module V1
+  module Resources
+    class AResource
+      include Praxis::ResourceDefinition
+
+      display_name 'A human readable resource description'
+      ...
+    end
+  end
+end
+```
+
 ## How do I add new pages?
 
 Make your `app.js` look like this:
